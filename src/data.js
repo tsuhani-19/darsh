@@ -254,4 +254,14 @@ export const projects = [
      project: 'rishabh-homeopathy',   // slug from `projects` above
    },
 --------------------------------------------------------------------------- */
-export const testimonials = []
+export const testimonials = [
+  {
+    quote:
+      "I had a wonderful experience working with the team on my clinic's website. They understood my requirements perfectly and transformed my vision into a clean, modern and professional website. The design is elegant, easy to navigate and presents my practice beautifully. Their dedication, creativity, attention to detail and commitment to delivering quality work were impressive. Highly recommended for anyone looking for professional website development!",
+    name: 'Dr. Navinkumar S. Mishra',
+    role: 'Homoeopathy Consultant',
+    company: 'Nalasopara East',
+    url: 'https://www.rishabhhomeopathy.in/',
+    project: 'rishabh-homeopathy',
+  },
+]
