@@ -24,9 +24,9 @@ const crumbs = (...trail) => [{ name: 'Home', path: '/' }, ...trail]
 const staticPages = [
   {
     path: '/',
-    title: 'Website & App Development in Mumbai | Darsh Innovations',
+    title: 'Website Design & Development in Vasai–Virar | Darsh Innovations',
     description:
-      'Websites, web and mobile apps and business automation for businesses in Vasai–Virar, Nalasopara and Mumbai, with the marketing and video around them.',
+      'Web design studio in Nalasopara, Vasai–Virar: websites, apps and automation for local businesses and clinics in Vasai, Virar, Nalasopara and Mumbai.',
   },
   {
     path: '/about',
@@ -52,6 +52,14 @@ const staticPages = [
     description:
       'Websites for clinics and doctors in Vasai–Virar, Nalasopara and Mumbai: WhatsApp booking, Google listing setup and a rates page in Marathi, Hindi and English, live in 14 days.',
     breadcrumbs: crumbs({ name: 'Websites for clinics', path: '/websites-for-clinics' }),
+    service: {
+      name: 'Clinic website package',
+      serviceType: 'Website design and development for clinics',
+      description:
+        'A 5-page clinic website with WhatsApp booking, Google Business Profile setup and a rates page in Marathi, Hindi and English, live in 14 days.',
+      // Must match PRICE in src/pages/Clinics.jsx, which the page shows.
+      price: '12999',
+    },
   },
   {
     path: '/blog',
@@ -100,7 +108,9 @@ export function metaFor(pathname) {
 // serve. Phone and address are added only when siteConfig.js has them, so the
 // markup never states anything the page does not show. No ratings or reviews.
 const organization = {
-  '@type': 'Organization',
+  // A ProfessionalService is a LocalBusiness, which is what local search
+  // reads; it is still an Organization for everything else.
+  '@type': ['Organization', 'ProfessionalService'],
   '@id': `${SITE_URL}/#organization`,
   name: site.name,
   url: `${SITE_URL}/`,
@@ -108,7 +118,17 @@ const organization = {
   email: site.email,
   ...(site.phone && { telephone: site.phone.replace(/\s/g, '') }),
   ...(site.address && { address: { '@type': 'PostalAddress', streetAddress: site.address, addressCountry: 'IN' } }),
-  areaServed: ['Vasai-Virar', 'Nalasopara', 'Mumbai', 'India'],
+  areaServed: ['Vasai-Virar', 'Nalasopara', 'Vasai', 'Virar', 'Mumbai', 'India'],
+  // Same hours as site.hours, which the footer shows.
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+      opens: '10:00',
+      closes: '19:00',
+    },
+  ],
+  knowsAbout: ['Website development', 'Clinic websites', 'Mobile app development', 'Business automation', 'Digital marketing', 'SEO'],
   sameAs: site.socials.map((s) => s.href).filter((h) => h && h !== '#'),
 }
 
@@ -132,6 +152,25 @@ function jsonLd(meta) {
         name: c.name,
         item: absolute(c.path),
       })),
+    })
+  }
+  if (meta.service) {
+    graph.push({
+      '@type': 'Service',
+      name: meta.service.name,
+      serviceType: meta.service.serviceType,
+      description: meta.service.description,
+      url: absolute(meta.path),
+      provider: { '@type': 'ProfessionalService', name: site.name, url: `${SITE_URL}/`, ...(site.phone && { telephone: site.phone.replace(/\s/g, '') }) },
+      areaServed: ['Vasai-Virar', 'Nalasopara', 'Vasai', 'Virar', 'Mumbai'],
+      audience: { '@type': 'BusinessAudience', name: 'Clinics, doctors, dentists and physiotherapists' },
+      offers: {
+        '@type': 'Offer',
+        price: meta.service.price,
+        priceCurrency: 'INR',
+        url: absolute(meta.path),
+        availability: 'https://schema.org/InStock',
+      },
     })
   }
   if (meta.post) {
