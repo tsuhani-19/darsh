@@ -237,3 +237,21 @@ export const projects = [
     tags: ['B2B services', 'Lead generation', 'SEO-ready'],
   },
 ]
+
+/* ---------------------------------------------------------------------------
+   TESTIMONIALS
+   Real words from real clients only, sent by them (WhatsApp, email or a
+   Google review) and with their OK to publish. Never write one for them.
+   While this list is empty, the testimonials sections stay hidden.
+
+   Shape of one entry:
+   {
+     quote: 'Exactly what the client wrote.',
+     name: 'Dr. Navinkumar S. Mishra',
+     role: 'Homoeopathy Consultant',
+     company: 'Nalasopara East',
+     url: 'https://www.rishabhhomeopathy.in/',
+     project: 'rishabh-homeopathy',   // slug from `projects` above
+   },
+--------------------------------------------------------------------------- */
+export const testimonials = []

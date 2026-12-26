@@ -3,8 +3,9 @@ import { ArrowRight, Check, Languages, MapPin, MessageCircle, Phone, Search, Sta
 import PageTransition from '../components/PageTransition.jsx'
 import PageHero from '../components/PageHero.jsx'
 import WorkShowcase from '../components/WorkShowcase.jsx'
+import Testimonials from '../components/Testimonials.jsx'
 import { Reveal, SectionHeading } from '../components/ui.jsx'
-import { projects } from '../data.js'
+import { projects, testimonials } from '../data.js'
 import { img } from '../images.js'
 import { site } from '../siteConfig.js'
 
@@ -228,6 +229,12 @@ export default function Clinics() {
           </div>
         </div>
       </section>
+
+      <Testimonials
+        items={testimonials.filter((t) => t.project === 'rishabh-homeopathy')}
+        eyebrow="From the doctor"
+        lines={['What Dr. Mishra', 'says about it.']}
+      />
 
       {/* ------------------------------ steps ------------------------------ */}
       <section className="py-20 sm:py-24">

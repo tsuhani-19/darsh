@@ -17,10 +17,11 @@ import AuroraMesh from '../components/AuroraMesh.jsx'
 import AssemblyEngine from '../components/AssemblyEngine.jsx'
 import SpectrumRule from '../components/SpectrumRule.jsx'
 import WorkShowcase from '../components/WorkShowcase.jsx'
+import Testimonials from '../components/Testimonials.jsx'
 import HeroScene, { HeroSceneInline } from '../components/HeroScene.jsx'
 import Magnetic from '../components/fx/Magnetic.jsx'
 import { MaskedHeading, Reveal, RevealImage, SectionHeading, SlideIn } from '../components/ui.jsx'
-import { services, process, commitments, capabilities, projects } from '../data.js'
+import { services, process, commitments, capabilities, projects, testimonials } from '../data.js'
 import { whatsappLink } from '../siteConfig.js'
 
 export default function Home() {
@@ -31,6 +32,7 @@ export default function Home() {
       <AssemblyEngine />
       <StatementSection />
       <WorkSection />
+      <Testimonials items={testimonials} />
       <BentoSection />
       <Approach />
       <ServicesSection />
