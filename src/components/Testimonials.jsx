@@ -32,7 +32,7 @@ export default function Testimonials({ items, eyebrow = 'What clients say', line
                     aria-hidden="true"
                     className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand-50 text-[0.85rem] font-bold text-brand-700"
                   >
-                    {initials(t.name)}
+                    {t.initials ?? initials(t.name)}
                   </span>
                   <span>
                     <span className="block text-[0.95rem] font-semibold text-ink-900">{t.name}</span>

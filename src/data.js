@@ -264,4 +264,15 @@ export const testimonials = [
     url: 'https://www.rishabhhomeopathy.in/',
     project: 'rishabh-homeopathy',
   },
+  {
+    quote:
+      'I had a great experience working with the team on our website, rbspl.net.in. They understood our business requirements and delivered a professional, modern and well-structured website. The overall design is clean, navigation is smooth and the website represents our business in a professional manner. Their communication, creativity, attention to detail and dedication throughout the development process were impressive. Highly recommended for anyone looking for reliable and quality website development services!',
+    // Credited to the company until the client confirms which person to name.
+    name: 'Rashmi Business Service Pvt. Ltd.',
+    initials: 'RB',
+    role: 'Managed network & IT services',
+    company: 'Mumbai',
+    url: 'https://www.rbspl.net.in/',
+    project: 'rbspl',
+  },
 ]
