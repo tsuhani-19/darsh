@@ -14,6 +14,7 @@ import Home from './pages/Home.jsx'
 import About from './pages/About.jsx'
 import Services from './pages/Services.jsx'
 import Contact from './pages/Contact.jsx'
+import Clinics from './pages/Clinics.jsx'
 import NotFound from './pages/NotFound.jsx'
 import ServicePage from './pages/ServicePage.jsx'
 import Blog from './pages/Blog.jsx'
@@ -84,6 +85,7 @@ export default function App() {
             <Route path="/about" element={<About />} />
             <Route path="/services" element={<Services />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="/websites-for-clinics" element={<Clinics />} />
             {servicePages.map((page) => (
               <Route key={page.path} path={page.path} element={<ServicePage page={page} />} />
             ))}

@@ -16,10 +16,11 @@ import ParallaxBand from '../components/ParallaxBand.jsx'
 import AuroraMesh from '../components/AuroraMesh.jsx'
 import AssemblyEngine from '../components/AssemblyEngine.jsx'
 import SpectrumRule from '../components/SpectrumRule.jsx'
+import WorkShowcase from '../components/WorkShowcase.jsx'
 import HeroScene, { HeroSceneInline } from '../components/HeroScene.jsx'
 import Magnetic from '../components/fx/Magnetic.jsx'
 import { MaskedHeading, Reveal, RevealImage, SectionHeading, SlideIn } from '../components/ui.jsx'
-import { services, process, commitments, capabilities } from '../data.js'
+import { services, process, commitments, capabilities, projects } from '../data.js'
 import { whatsappLink } from '../siteConfig.js'
 
 export default function Home() {
@@ -29,6 +30,7 @@ export default function Home() {
       <CapabilityStrip />
       <AssemblyEngine />
       <StatementSection />
+      <WorkSection />
       <BentoSection />
       <Approach />
       <ServicesSection />
@@ -233,6 +235,30 @@ function StatementSection() {
             />
           </div>
         </div>
+      </div>
+    </section>
+  )
+}
+
+/* ================================= WORK ================================= */
+/* Real, live client sites — the proof the rest of the page argues for. */
+function WorkSection() {
+  return (
+    <section id="work" className="snap-sec scroll-mt-24 border-t border-line bg-mist py-20 sm:py-28">
+      <div className="container-x">
+        <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
+          <SectionHeading
+            eyebrow="Recent work"
+            lines={['Live sites for', 'real businesses.']}
+            subtitle="Two projects we designed, built and launched. Open either one and try it on your phone."
+          />
+          <Reveal delay={0.15}>
+            <Link to="/websites-for-clinics" className="btn-outline">
+              Websites for clinics <ArrowRight size={15} />
+            </Link>
+          </Reveal>
+        </div>
+        <WorkShowcase items={projects} />
       </div>
     </section>
   )

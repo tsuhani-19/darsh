@@ -30,13 +30,20 @@ export default function ScrollHighlight({ text, accentFrom = 0, className = '' }
 }
 
 function Word({ children, progress, range, accent }) {
-  const opacity = useTransform(progress, range, [0.18, 1])
+  const opacity = useTransform(progress, range, [0.2, 1])
   return (
-    <span className="relative mr-[0.28em] mt-[0.16em]">
-      <span className="absolute inset-0 opacity-15">{children}</span>
-      <motion.span style={{ opacity }} className={accent ? 'text-brand-600' : ''}>
+    <>
+      {/* Each word is written into the page once. An earlier version drew a
+          faint copy underneath every word, so the HTML (and anything that
+          reads it: Google, link previews, screen readers, copy-paste) got
+          "A A design design on on…". The space after the span keeps the
+          words apart in that text without changing the flex layout. */}
+      <motion.span
+        style={{ opacity }}
+        className={`mr-[0.28em] mt-[0.16em] ${accent ? 'text-brand-600' : ''}`}
+      >
         {children}
-      </motion.span>
-    </span>
+      </motion.span>{' '}
+    </>
   )
 }

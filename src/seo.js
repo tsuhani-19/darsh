@@ -47,6 +47,13 @@ const staticPages = [
       'Tell us about your website, app or automation project. Send a short brief on WhatsApp or call, and we reply within one working day.',
   },
   {
+    path: '/websites-for-clinics',
+    title: 'Clinic Websites in Vasai–Virar & Nalasopara | Darsh Innovations',
+    description:
+      'Websites for clinics and doctors in Vasai–Virar, Nalasopara and Mumbai: WhatsApp booking, Google listing setup and a rates page in Marathi, Hindi and English, live in 14 days.',
+    breadcrumbs: crumbs({ name: 'Websites for clinics', path: '/websites-for-clinics' }),
+  },
+  {
     path: '/blog',
     title: 'Guides on Websites, Apps & Automation | Darsh Innovations',
     description:

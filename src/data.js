@@ -207,3 +207,33 @@ export const faqs = [
     a: 'The people you meet on the first call. We are a small team, and projects are not passed down to anyone else after signing.',
   },
 ]
+
+/* Live client projects. Only what is true and visible on each live site:
+   no invented results. Add a quote or a number to a project once the client
+   gives you one, and the card shows it. */
+export const projects = [
+  {
+    slug: 'rishabh-homeopathy',
+    client: 'Dr. Navinkumar S. Mishra',
+    title: 'Homoeopathy clinic website',
+    place: 'Nalasopara East',
+    url: 'https://www.rishabhhomeopathy.in/',
+    domain: 'rishabhhomeopathy.in',
+    image: img.workRishabh,
+    summary:
+      'A website for a homoeopathy consultant who practises at three clinics. Patients find a page for each of 28 conditions, a page per clinic with directions, and call and WhatsApp buttons on every screen to book in one tap.',
+    tags: ['Healthcare', 'WhatsApp booking', '3 clinic locations'],
+  },
+  {
+    slug: 'rbspl',
+    client: 'Rashmi Business Service Pvt. Ltd.',
+    title: 'Network & IT services company website',
+    place: 'Mumbai',
+    url: 'https://www.rbspl.net.in/',
+    domain: 'rbspl.net.in',
+    image: img.workRbspl,
+    summary:
+      'A company website for a managed network, security and IT services firm. Six service lines, eight industry sections, a client wall and a four-step process, all leading business visitors to book a consultation.',
+    tags: ['B2B services', 'Lead generation', 'SEO-ready'],
+  },
+]

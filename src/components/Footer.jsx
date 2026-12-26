@@ -71,7 +71,7 @@ export default function Footer() {
           <Reveal delay={0.06}>
             <h3 className="text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-white">Pages</h3>
             <ul className="mt-4 text-sm sm:mt-5 sm:space-y-3">
-              {[['Home', '/'], ['About', '/about'], ['Services', '/services'], ['Blog', '/blog'], ['Contact', '/contact']].map(
+              {[['Home', '/'], ['About', '/about'], ['Services', '/services'], ['Clinic websites', '/websites-for-clinics'], ['Work', '/#work'], ['Blog', '/blog'], ['Contact', '/contact']].map(
                 ([label, to]) => (
                   <li key={to}>
                     <Link to={to} className="inline-flex min-h-[2.75rem] items-center sm:min-h-[1.5rem] text-ink-400 transition-colors hover:text-white">

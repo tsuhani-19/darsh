@@ -28,6 +28,8 @@ import stepDesign from './assets/step-design.webp'
 import stepLaunch from './assets/step-launch.webp'
 import videoPoster from './assets/video-poster.webp'
 import websitesPoster from './assets/websites-poster.webp'
+import workRbspl from './assets/work-rbspl.webp'
+import workRishabh from './assets/work-rishabh.webp'
 
 const u = (id, w = 1200) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=80`
 
@@ -84,6 +86,10 @@ export const img = {
 
   /* ---------- services ---------- */
   svcHero: u('photo-1522202176988-66273c2fd55f', 1100),
+
+  /* ---------- client work (screenshots of the live sites) ---------- */
+  workRishabh,
+  workRbspl,
 
   /* ---------- contact ---------- */
   contactCall,
